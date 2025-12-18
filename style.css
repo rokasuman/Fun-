@@ -1,0 +1,155 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Background */
+body {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Poppins', sans-serif;
+  overflow: hidden;
+  background: radial-gradient(circle at center, #ffafbd, #ffc3a0, #ffafbd);
+  position: relative;
+}
+
+/* Floating Hearts */
+.hearts {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.heart {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: red;
+  transform: rotate(-45deg);
+  left: 50%;
+  top: 50%;
+  animation: float 6s linear infinite;
+}
+
+.heart::before,
+.heart::after {
+  content: '';
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: red;
+  border-radius: 50%;
+}
+
+.heart::before {
+  top: -10px;
+  left: 0;
+}
+
+.heart::after {
+  left: 10px;
+  top: 0;
+}
+
+/* Heart animation */
+@keyframes float {
+  0% {
+    transform: translateY(0) rotate(-45deg) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-600px) rotate(-45deg) scale(1.5);
+    opacity: 0;
+  }
+}
+
+/* Container */
+.container {
+  position: relative;
+  padding: 60px 80px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 25px;
+  backdrop-filter: blur(15px);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+  text-align: center;
+  border: 1px solid rgba(255,255,255,0.2);
+  animation: floatContainer 6s ease-in-out infinite;
+  z-index: 2;
+}
+
+@keyframes floatContainer {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* Buttons base */
+button {
+  min-width: 200px;
+  padding: 16px 40px;
+  font-size: 20px;
+  font-weight: 600;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  margin: 18px;
+  position: absolute;
+  z-index: 3;
+  overflow: hidden;
+  transition: all 0.2s ease;
+}
+
+/* Love Button */
+.love {
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: linear-gradient(45deg, #ff416c, #ff4b2b);
+  color: #fff;
+  box-shadow: 0 0 15px #ff416c, 0 0 30px #ff4b2b, 0 0 45px #ff416c;
+}
+
+.love:hover {
+  transform: translate(-50%, -50%) scale(1.1);
+  box-shadow: 0 0 25px #ff416c, 0 0 50px #ff4b2b, 0 0 75px #ff416c;
+}
+
+/* Hate Button */
+.hate {
+  top: 150px;
+  left: 50px;
+  background: linear-gradient(45deg, #444, #222);
+  color: #eee;
+  box-shadow: 0 0 10px #222, 0 0 20px #555;
+  font-weight: 600;
+  padding: 14px 32px;
+}
+
+.hate:hover {
+  animation: shake 0.2s ease-in-out infinite;
+}
+
+@keyframes shake {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  20% { transform: translate(-5px, 3px) rotate(-5deg); }
+  40% { transform: translate(5px, -3px) rotate(5deg); }
+  60% { transform: translate(-5px, 2px) rotate(-3deg); }
+  80% { transform: translate(5px, -2px) rotate(3deg); }
+  100% { transform: translate(0, 0) rotate(0deg); }
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  button {
+    min-width: 150px;
+    font-size: 18px;
+    padding: 12px 30px;
+  }
+}
